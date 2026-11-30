@@ -29,7 +29,7 @@ catalog:
   '@types/node': 24.19.4
   dotenv: 17.4.2
   jsdom: 29.1.1
-  postcss: 8.5.33
+  postcss: 8.5.34
   rxjs: 7.8.2
   temporal-polyfill: 1.0.8
   tslib: 2.9.1
@@ -76,8 +76,8 @@ catalogs:
   spartanui:
     '@ng-icons/core': 33.4.0
     '@ng-icons/lucide': 33.4.0
-    '@spartan-ng/brain': 1.10.1
-    '@spartan-ng/cli': 1.10.1
+    '@spartan-ng/brain': 1.11.0
+    '@spartan-ng/cli': 1.11.0
     'class-variance-authority': 0.7.1
     clsx: 2.1.1
   tailwindcss:
