@@ -76,8 +76,8 @@ catalogs:
   spartanui:
     '@ng-icons/core': 33.4.0
     '@ng-icons/lucide': 33.4.0
-    '@spartan-ng/brain': 1.11.0
-    '@spartan-ng/cli': 1.11.0
+    '@spartan-ng/brain': 1.11.1
+    '@spartan-ng/cli': 1.11.1
     'class-variance-authority': 0.7.1
     clsx: 2.1.1
   tailwindcss:
