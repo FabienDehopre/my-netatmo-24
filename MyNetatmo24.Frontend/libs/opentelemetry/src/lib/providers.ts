@@ -67,6 +67,10 @@ export function provideOpenTelemetryInstrumentation(): EnvironmentProviders {
 
     registerInstrumentations({
       instrumentations: [
+        // TODO: getWebAutoInstrumentations is deprecated in auto-instrumentations-web 0.71 in favour of
+        // https://github.com/open-telemetry/opentelemetry-browser/tree/main/packages/instrumentation
+        // Migrate once that package is adopted, then remove this disable.
+        // eslint-disable-next-line @typescript-eslint/no-deprecated
         getWebAutoInstrumentations({
           '@opentelemetry/instrumentation-document-load': {},
           '@opentelemetry/instrumentation-user-interaction': {
