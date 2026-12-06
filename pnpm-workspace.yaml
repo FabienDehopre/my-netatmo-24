@@ -63,7 +63,7 @@ catalogs:
     '@ngrx/signals': 21.1.1
   opentelemetry:
     '@opentelemetry/api': 1.10.0
-    '@opentelemetry/auto-instrumentations-web': 0.70.1
+    '@opentelemetry/auto-instrumentations-web': 0.71.1
     '@opentelemetry/context-zone': 3.1.2
     '@opentelemetry/core': 3.1.2
     '@opentelemetry/exporter-trace-otlp-http': 0.302.0
