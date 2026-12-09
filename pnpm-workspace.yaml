@@ -74,8 +74,8 @@ catalogs:
   playwright:
     '@playwright/test': 1.65.2
   spartanui:
-    '@ng-icons/core': 33.4.0
-    '@ng-icons/lucide': 33.4.0
+    '@ng-icons/core': 36.2.0
+    '@ng-icons/lucide': 36.2.0
     '@spartan-ng/brain': 1.11.2
     '@spartan-ng/cli': 1.11.2
     'class-variance-authority': 0.7.1
