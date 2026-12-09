@@ -59,8 +59,8 @@ catalogs:
     eslint-plugin-format: 2.0.1
     eslint-plugin-playwright: 2.12.2
   ngrx:
-    '@ngrx/operators': 21.1.1
-    '@ngrx/signals': 21.1.1
+    '@ngrx/operators': 22.0.1
+    '@ngrx/signals': 22.0.1
   opentelemetry:
     '@opentelemetry/api': 1.10.0
     '@opentelemetry/auto-instrumentations-web': 0.71.1
