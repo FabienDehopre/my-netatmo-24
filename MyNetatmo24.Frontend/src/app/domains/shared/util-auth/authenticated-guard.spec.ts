@@ -1,15 +1,15 @@
-import type { ActivatedRouteSnapshot, GuardResult, RouterStateSnapshot } from '@angular/router';
-import type { Observable } from 'rxjs';
-
-import { signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { firstValueFrom } from 'rxjs';
+import { provideRouter, Router } from '@angular/router';
 import { describe, expect, test, vi } from 'vitest';
 
 import { authenticatedGuard } from './authenticated-guard';
 import { Authentication } from './authentication';
 
-async function setup(isAuthenticated: boolean) {
+@Component({ selector: 'app-page', template: '' })
+class Page {}
+
+function setup(isAuthenticated: boolean) {
   const authenticated = {
     user: signal({
       isAuthenticated,
@@ -18,6 +18,7 @@ async function setup(isAuthenticated: boolean) {
   };
   TestBed.configureTestingModule({
     providers: [
+      provideRouter([{ path: 'page', component: Page, canActivate: [authenticatedGuard] }]),
       {
         provide: Authentication,
         useValue: authenticated,
@@ -25,30 +26,24 @@ async function setup(isAuthenticated: boolean) {
     ],
   });
 
-  const guard = (await TestBed.runInInjectionContext(() => {
-    const routeSnapshot = {} as ActivatedRouteSnapshot;
-    const stateSnapshot = { url: '/page' } as RouterStateSnapshot;
-
-    return authenticatedGuard(routeSnapshot, stateSnapshot);
-  })) as Observable<GuardResult>;
-  return { guard, authenticated };
+  return { router: TestBed.inject(Router), authenticated };
 }
 
 describe('authenticated Guard', () => {
   test('allows access when user is authenticated', async () => {
-    const { guard } = await setup(true);
+    const { router } = setup(true);
 
-    const result = await firstValueFrom(guard);
+    const navigated = await router.navigateByUrl('/page');
 
-    expect(result).toBeTruthy();
+    expect(navigated).toBeTruthy();
   });
 
   test('invokes the login when user is unauthenticated', async () => {
-    const { guard, authenticated } = await setup(false);
+    const { router, authenticated } = setup(false);
 
-    const result = await firstValueFrom(guard);
+    const navigated = await router.navigateByUrl('/page');
 
-    expect(result).toBeFalsy();
+    expect(navigated).toBeFalsy();
     expect(authenticated.login).toHaveBeenCalledWith('/page');
   });
 });

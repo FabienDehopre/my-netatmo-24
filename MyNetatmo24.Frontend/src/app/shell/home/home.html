@@ -61,13 +61,9 @@
                         [class]="getTableColumnCssClasses($first, 'header')"
                       >
                         <ng-container
-                          *flexRender="
-                          header.column.columnDef.header;
-                          props: header.getContext();
-                          let header
-                        "
+                          *flexRenderHeader="header; let value"
                         >
-                          <div [innerHTML]="header"></div>
+                          <div [innerHTML]="value"></div>
                         </ng-container>
                       </th>
                     }
@@ -81,18 +77,14 @@
             ">
               @for (row of table.getRowModel().rows; track row.id) {
                 <tr>
-                  @for (cell of row.getVisibleCells(); track cell.id) {
+                  @for (cell of row.getAllCells(); track cell.id) {
                     <td
                       [class]="getTableColumnCssClasses($first, 'body')"
                     >
                       <ng-container
-                        *flexRender="
-                        cell.column.columnDef.cell;
-                        props: cell.getContext();
-                        let cell
-                      "
+                        *flexRenderCell="cell; let value"
                       >
-                        <div [innerHTML]="cell"></div>
+                        <div [innerHTML]="value"></div>
                       </ng-container>
                     </td>
                   }

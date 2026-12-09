@@ -1,6 +1,6 @@
-import type { SheriffConfig } from '@softarc/sheriff-core';
+import type { SheriffConfig } from '@sheriff-arch/sheriff-core';
 
-import { noDependencies, sameTag } from '@softarc/sheriff-core';
+import { noDependencies, sameTag } from '@sheriff-arch/sheriff-core';
 
 // eslint-disable-next-line @typescript-eslint/naming-convention -- format expected by sheriff
 export const config: SheriffConfig = {
