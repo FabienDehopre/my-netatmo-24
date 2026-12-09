@@ -1,5 +1,5 @@
 import { defineConfig } from '@fabdeh/eslint-config';
-import sheriff from '@softarc/eslint-plugin-sheriff';
+import sheriff from '@sheriff-arch/eslint-plugin-sheriff';
 
 export default defineConfig({
   ignores: ['libs/ui'],

@@ -254,12 +254,12 @@ catalogs:
     '@fabdeh/eslint-config':
       specifier: 0.13.2
       version: 0.13.2
-    '@softarc/eslint-plugin-sheriff':
-      specifier: 0.20.1
-      version: 0.20.1
-    '@softarc/sheriff-core':
-      specifier: 0.20.1
-      version: 0.20.1
+    '@sheriff-arch/eslint-plugin-sheriff':
+      specifier: 0.21.1
+      version: 0.21.1
+    '@sheriff-arch/sheriff-core':
+      specifier: 0.21.1
+      version: 0.21.1
     eslint:
       specifier: 10.16.0
       version: 10.16.0
@@ -523,12 +523,12 @@ importers:
       '@ngx-env/builder':
         specifier: 'catalog:'
         version: 21.0.1(@angular/build@22.3.0(@angular/compiler-cli@22.3.2(@angular/compiler@22.3.2)(typescript@6.0.3))(@angular/compiler@22.3.2)(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3)))(@types/node@24.19.4)(jiti@2.7.0)(postcss@8.5.34)(supports-color@8.1.1)(tailwindcss@4.3.5)(terser@5.51.4)(tslib@2.9.1)(typescript@6.0.3)(vitest@4.1.12)(yaml@2.9.0))(webpack@5.113.0(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34))
-      '@softarc/eslint-plugin-sheriff':
+      '@sheriff-arch/eslint-plugin-sheriff':
         specifier: catalog:eslint
-        version: 0.20.1(@softarc/sheriff-core@0.20.1(typescript@6.0.3))(@typescript-eslint/utils@8.74.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))
-      '@softarc/sheriff-core':
+        version: 0.21.1(@sheriff-arch/sheriff-core@0.21.1(typescript@6.0.3))(@typescript-eslint/utils@8.74.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))
+      '@sheriff-arch/sheriff-core':
         specifier: catalog:eslint
-        version: 0.20.1(typescript@6.0.3)
+        version: 0.21.1(typescript@6.0.3)
       '@tailwindcss/postcss':
         specifier: catalog:tailwindcss
         version: 4.3.5
@@ -3107,24 +3107,22 @@ packages:
     resolution: {integrity: sha512-SqnAJfBfDHuoUMDrhMIpkIYQiDI8mgJuQC8YcEzynbWG+eIsmuS17CgYKj69J7o/9ndEQU9lIi9nAEOYDlLVKQ==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0, npm: ^6.11.0 || ^7.5.6 || >=8.0.0, yarn: '>= 1.13.0'}
 
-  '@sindresorhus/base62@1.0.0':
-    resolution: {integrity: sha512-TeheYy0ILzBEI/CO55CP6zJCSdSWeRtGnHy8U8dWSUH4I68iqTsy7HkMktR4xakThc9jotkPQUXT4ITdbV7cHA==}
-    engines: {node: '>=18'}
-
-  '@softarc/eslint-plugin-sheriff@0.20.1':
-    resolution: {integrity: sha512-B04TUbjUPnxkdIZEAjF25gFB7KttN2I7jzFAjs2f3TklecktDtvh4k02K8rVYgfXNfF3FIkfMkb+PmGtD9IyYA==}
-    deprecated: Renamed to @sheriff-arch/eslint-plugin-sheriff. Update your dependencies and imports.
+  '@sheriff-arch/eslint-plugin-sheriff@0.21.1':
+    resolution: {integrity: sha512-s5ToJ7bf5oJLy74ojtGS63jJMU9nWFiw7KCTAO1e5Afjj32ZX3p69INBs0VD9kOqcd014h5rzbfkp6WcuTfOaA==}
     peerDependencies:
-      '@softarc/sheriff-core': 0.20.1
+      '@sheriff-arch/sheriff-core': 0.21.1
       '@typescript-eslint/utils': ^5.48.2 || ^6.0.0 || ^7.0.0 || ^8.0.0-alpha.20
       eslint: ^8.0.0 || ^9.0.0 || ^10.0.0
 
-  '@softarc/sheriff-core@0.20.1':
-    resolution: {integrity: sha512-wcAAQzalyNqn0WJXPrHKwH1iiREtrSm0QRezUt+nUg/L807QHUdyoGK5moDU5fjQhOTPDp3M72xL1VhWkdxGLQ==}
-    deprecated: Renamed to @sheriff-arch/sheriff-core. Update your dependencies and imports.
+  '@sheriff-arch/sheriff-core@0.21.1':
+    resolution: {integrity: sha512-Ok9FN1OomQouYnP0u+/XgbxBWktAmLkn7kGUVSahZnxQ1paiS3/F/yY48AMmURoNVoFt29sdlfW8ezpzoKOmtA==}
     hasBin: true
     peerDependencies:
       typescript: '>=4.8 <7'
+
+  '@sindresorhus/base62@1.0.0':
+    resolution: {integrity: sha512-TeheYy0ILzBEI/CO55CP6zJCSdSWeRtGnHy8U8dWSUH4I68iqTsy7HkMktR4xakThc9jotkPQUXT4ITdbV7cHA==}
+    engines: {node: '>=18'}
 
   '@spartan-ng/brain@1.11.2':
     resolution: {integrity: sha512-+PpivzKm24SbxjyDzDVsZpLXY7h5PmIUHXzgRrNV/bhsPgrWGmwxpzd631rNmqx4nRJS1LbU7oPctTDQIuJ/aA==}
@@ -9712,17 +9710,17 @@ snapshots:
     transitivePeerDependencies:
       - chokidar
 
-  '@sindresorhus/base62@1.0.0': {}
-
-  '@softarc/eslint-plugin-sheriff@0.20.1(@softarc/sheriff-core@0.20.1(typescript@6.0.3))(@typescript-eslint/utils@8.74.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))':
+  '@sheriff-arch/eslint-plugin-sheriff@0.21.1(@sheriff-arch/sheriff-core@0.21.1(typescript@6.0.3))(@typescript-eslint/utils@8.74.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))':
     dependencies:
-      '@softarc/sheriff-core': 0.20.1(typescript@6.0.3)
+      '@sheriff-arch/sheriff-core': 0.21.1(typescript@6.0.3)
       '@typescript-eslint/utils': 8.74.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
       eslint: 10.16.0(jiti@2.7.0)(supports-color@8.1.1)
 
-  '@softarc/sheriff-core@0.20.1(typescript@6.0.3)':
+  '@sheriff-arch/sheriff-core@0.21.1(typescript@6.0.3)':
     dependencies:
       typescript: 6.0.3
+
+  '@sindresorhus/base62@1.0.0': {}
 
   '@spartan-ng/brain@1.11.2(cadeb5837c109c6e38f79afc0cb00f2b)':
     dependencies:

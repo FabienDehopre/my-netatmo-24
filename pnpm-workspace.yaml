@@ -51,8 +51,8 @@ catalogs:
     '@angular/router': 22.3.2
   eslint:
     '@fabdeh/eslint-config': 0.13.2
-    '@softarc/eslint-plugin-sheriff': 0.20.1
-    '@softarc/sheriff-core': 0.20.1
+    '@sheriff-arch/eslint-plugin-sheriff': 0.21.1
+    '@sheriff-arch/sheriff-core': 0.21.1
     eslint: 10.16.0
     eslint-plugin-better-tailwindcss: 4.11.0
     eslint-plugin-erasable-syntax-only: 0.7.3
