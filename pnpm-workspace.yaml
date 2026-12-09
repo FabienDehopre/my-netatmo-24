@@ -91,11 +91,11 @@ catalogs:
     '@testing-library/angular': 19.6.0
     '@testing-library/user-event': 14.6.14
   vitest:
-    '@vitest/browser': 4.1.12
-    '@vitest/browser-playwright': 4.1.12
-    '@vitest/coverage-v8': 4.1.12
-    '@vitest/ui': 4.1.12
-    vitest: 4.1.12
+    '@vitest/browser': 5.1.2
+    '@vitest/browser-playwright': 5.1.2
+    '@vitest/coverage-v8': 5.1.2
+    '@vitest/ui': 5.1.2
+    vitest: 5.1.2
 
 overrides:
   # @angular/compiler-cli 22.2.x imports encodeRangeMappings (added in 1.6.0) but declares ^1.4.14
