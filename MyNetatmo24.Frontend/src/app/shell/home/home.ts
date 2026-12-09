@@ -1,6 +1,6 @@
 import { httpResource } from '@angular/common/http';
 import { Component } from '@angular/core';
-import { createAngularTable, createColumnHelper, FlexRenderDirective, getCoreRowModel } from '@tanstack/angular-table';
+import { createColumnHelper, FlexRender, injectTable, tableFeatures } from '@tanstack/angular-table';
 import * as z from 'zod/mini';
 
 import { Anonymous } from '@app/shared/ui-auth/anonymous';
@@ -17,9 +17,10 @@ const WEATHER_FORECAST_SCHEMA = z.strictObject({
 });
 type WeatherForecast = z.infer<typeof WEATHER_FORECAST_SCHEMA>;
 
+const TABLE_FEATURES = tableFeatures({});
 // eslint-disable-next-line @typescript-eslint/naming-convention -- function
-const columnHelper = createColumnHelper<WeatherForecast>();
-const WEATHER_FORECAST_COLUMNS = [
+const columnHelper = createColumnHelper<typeof TABLE_FEATURES, WeatherForecast>();
+const WEATHER_FORECAST_COLUMNS = columnHelper.columns([
   columnHelper.accessor('date', {
     header: 'Date',
   }),
@@ -32,12 +33,12 @@ const WEATHER_FORECAST_COLUMNS = [
   columnHelper.accessor('summary', {
     header: 'Summary',
   }),
-];
+]);
 
 @Component({
   selector: 'app-home',
   imports: [
-    FlexRenderDirective,
+    FlexRender,
     HlmButton,
     Authenticated,
     Anonymous,
@@ -53,10 +54,10 @@ export class Home {
     }
   );
 
-  protected readonly table = createAngularTable(() => ({
+  protected readonly table = injectTable(() => ({
+    features: TABLE_FEATURES,
     data: this.#weatherForecasts.value(),
     columns: WEATHER_FORECAST_COLUMNS,
-    getCoreRowModel: getCoreRowModel(),
   }));
 
   protected loadWeatherForecast(): void {
