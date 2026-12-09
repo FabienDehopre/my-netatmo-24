@@ -24,7 +24,7 @@ allowBuilds:
   unrs-resolver: false
 
 catalog:
-  '@ngx-env/builder': 21.0.1
+  '@ngx-env/builder': 22.1.0
   '@stoplight/spectral-cli': 6.17.1
   '@types/node': 24.19.4
   dotenv: 17.4.2
