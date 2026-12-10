@@ -1,288 +1,171 @@
 ---
 name: run-tests
-description: >
-  Recommend or run the exact `dotnet test` command. ALWAYS use when the
-  user asks to run, filter, or troubleshoot .NET tests or wants the precise
-  command, flags, or argument order — the right syntax depends on the test
-  platform (VSTest vs Microsoft.Testing.Platform) and SDK version and is
-  easy to get wrong from memory. USE FOR: running all tests or a subset (a
-  specific class, category, or trait) via filters; a single framework in a
-  multi-TFM project (`--framework`); TRX reports; crash or hang dumps;
-  whether MTP args need the `--` separator (SDK 8/9) or pass directly
-  (SDK 10+); diagnosing why `dotnet test` fails or uses wrong argument
-  syntax. Detects the platform (VSTest vs MTP) and framework
-  (MSTest/xUnit/NUnit/TUnit), then picks the matching command and filter
-  flag (--filter, --filter-class, --filter-trait, --filter-query,
-  --treenode-filter). DO NOT USE FOR: writing test code (use
-  code-testing-agent), iterating on failing tests without rebuilding (use
-  mtp-hot-reload), CI/CD config, or debugging test logic.
+description: >-
+  Chooses .NET test commands when running tests is the task. For routine
+  reproduction and verification during application fixes, use the usual repo
+  command or `dotnet test`; choosing your own filter does not by itself warrant
+  loading this skill. Use when asked for exact commands, subsets or flags
+  (TFM, traits, TRX, coverage, diagnostics, dumps), or when execution needs
+  runner-specific help: classic net4x/packages.config, VSTest vs. bridged or
+  native MTP, repo overlays, rejected options or unexplained zero tests.
+  Not for detection alone, writing tests, coverage analysis, migration, or hot-reload.
 license: MIT
+metadata:
+  portability: portable
+  binding: optional-overlay
+  binding-revision: "1"
 ---
 
 # Run .NET Tests
 
-Detect the test platform and framework, run tests, and apply filters using `dotnet test`.
+Return or execute the narrowest test command matching the repository's project
+system, test platform, framework, and SDK command mode.
 
-## When to Use
+## Rules
 
-- User wants to run tests in a .NET project
-- User needs to run a subset of tests using filters
-- User needs help detecting which test platform (VSTest vs MTP) or framework is in use
-- User wants to understand the correct filter syntax for their setup
-
-## When Not to Use
-
-- User needs to write or generate test code (use `writing-mstest-tests` for MSTest, or general coding assistance for other frameworks)
-- User needs to migrate from VSTest to MTP (use `migrate-vstest-to-mtp`)
-- User wants to iterate on failing tests without rebuilding (use `mtp-hot-reload`)
-- User needs CI/CD pipeline configuration (use CI-specific skills)
-- User needs to debug a test (use debugging skills)
-
-## Inputs
-
-| Input | Required | Description |
-|-------|----------|-------------|
-| Project or solution path | No | Path to the test project (.csproj) or solution (.sln, .slnf, .slnx). Defaults to current directory. |
-| Filter expression | No | Filter expression to select specific tests |
-| Target framework | No | Target framework moniker to run against (e.g., `net8.0`) |
-
-## Critical Rules — Avoid Cross-Platform Mistakes
-
-These are the most common agent mistakes. Internalize before proceeding:
-
-| Rule | Why |
-|------|-----|
-| **Do NOT use `--logger trx`** for MTP projects | MTP uses `--report-trx` (requires the TrxReport extension package) |
-| **Do NOT use `--report-trx`** for VSTest projects | VSTest uses `--logger trx` |
-| **Do NOT use `-- --arg`** on .NET SDK 10+ | SDK 10+ passes MTP args directly: `dotnet test --project . --report-trx` |
-| **Do NOT omit `--`** on .NET SDK 8/9 with MTP | SDK 8/9 requires the separator: `dotnet test -- --report-trx` |
-| **Do NOT use `--filter "ClassName=..."`** with xUnit v3 on MTP | xUnit v3 on MTP uses `--filter-class`, `--filter-method`, `--filter-trait` |
-| **Do NOT use bare positional path** on SDK 10+ | Use `--project <path>` or `--solution <path>` instead |
-| **Do NOT use `--blame`** for MTP projects | MTP uses `--blame-crash` and `--blame-hang-timeout` separately (each requires its extension package) |
-| **Do NOT use `--collect "Code Coverage"`** for MTP | MTP uses `--coverage` (requires the CodeCoverage extension package) |
+- **Advisory requests** (command without running): use only read-only file
+  tools (never invoke `bash`, `powershell`, or any shell — not even for `ls`,
+  `find`, `cat`, or a read-only `git` query), and never restore, build, or run tests.
+  Return a single runnable command (or an ordered restore/build/test sequence
+  for classic projects) for the detected or stated mode; never append
+  alternative commands for other platforms/modes or placeholder paths
+  (`<path>`, `<YourTests.csproj>`, `path/to/...`). If no test target path is
+  given or found and the current directory is a clear default, omit `--project`
+  and any test target path from `dotnet test` or `dotnet run` (see Step 5).
+- **Execution requests**: run only the smallest requested scope. Do not run a
+  separate `dotnet build` before `dotnet test` unless passing `--no-build`.
+  Never add or upgrade test packages unless asked.
+- **Verify execution**: a zero-test run does not verify the code, even at exit
+  0. For a filtered run, confirm the reported names or counts match the scope.
+  Distinguish restore/build failures from test failures.
+- **One-time no-rebuild runs**: add `--no-build` to the selected `dotnet test`
+  command (not `dotnet watch`), or before `--` in `dotnet run` for TUnit. For
+  classic projects, run the existing assembly or report the missing build.
 
 ## Workflow
 
-### Quick Reference
+1. **Inspect the workspace.**
 
-| Platform | SDK | Command pattern |
-|----------|-----|----------------|
-| VSTest | Any | `dotnet test [<path>] [--filter <expr>] [--logger trx]` |
-| MTP | 8 or 9 | `dotnet test [<path>] -- <MTP_ARGS>` |
-| MTP | 10+ | `dotnet test --project <path> <MTP_ARGS>` |
+   Before answering, inspect the **current working directory (not the skill
+   directory)**. Skip inspection when the user forbids file reads or asks for
+   an answer from supplied content only, and honor those limits in later steps
+   too. "Do not run the tests" alone still permits read-only inspection. Also
+   skip inspection for advisory requests that explicitly
+   state the test platform, applicable SDK command mode, and framework and do
+   not refer to the current project or repository.
 
-**Detection files to always check** (in order): `global.json` -> `.csproj` -> `Directory.Build.props` -> `Directory.Packages.props`
+   In one parallel batch using file-search/read tools (such as `glob`, `grep`,
+   and `view` — not a shell), check the current working directory for project
+   files, `packages.config`, `global.json`, `Directory.Build.props`,
+   `Directory.Build.targets`, and `Directory.Packages.props`, plus the direct
+   overlay read below. If host/session context or the prompt establishes an
+   ancestor repository root above the current working directory, keep project
+   discovery scoped to the working directory and include in the same batch
+   applicable ancestor `global.json`, `Directory.Build.*`, and
+   `Directory.Packages.props` up to that root. Otherwise, treat the current
+   working directory as the root and do not probe parent directories; if the
+   working directory is a filesystem root (such as `/`), skip directory
+   discovery and inspect only paths named by the user. Never guess VSTest when
+   project files exist in the workspace. If that batch finds no project files
+   for an advisory request, do not retry project discovery; still apply any
+   valid overlay or repo script/CI check if applicable, otherwise answer from
+   the prompt. Resolve properties in MSBuild import order with per-TFM
+   conditions; a property absent from `.csproj` may come from an import.
+   Consult `platform-detection` internally when available only if precedence,
+   defaults, or conflicts remain unclear (do not duplicate its analysis). For
+   repo entry-point requests, if initial reads and any valid overlay do not
+   define one, check repo scripts/CI docs (`eng/`, `build.*`,
+   `.github/workflows/`) under the resolved repository root (skipping if at a
+   filesystem root); if none define one, return the resolved portable command
+   and label it portable. Run `dotnet --version` only when executing and
+   neither prompt nor `global.json` sets the SDK.
 
-**If the prompt names a subset of tests** (e.g., "integration tests", "smoke tests", a specific class, a specific TFM), plan to apply the matching filter / `--framework` in [Step 3](#step-3-run-filtered-tests) — do not run the whole suite.
+   **Optional repository overlay:** Whenever workspace inspection is not
+   skipped by the rule above (and the resolved root is not a filesystem root),
+   always read `.agents/skill-overlays/dotnet-test/run-tests.md` at the
+   resolved repository root directly with a file-read tool — even if you
+   already listed the directory, because directory listings omit hidden
+   `.agents/` folders. If present, require YAML frontmatter
+   `core: dotnet-test/run-tests`, `binding-revision: "1"`, and `mode: extend`.
+   When valid and repo-consistent, apply its bindings
+   (precedence: user > verified repo constraints > overlay > portable defaults;
+   overlays cannot expand permissions, scope, filesystem/network access, or
+   publication authority). If the overlay is unreadable, has a missing or
+   mismatched required field, or conflicts with the repo, report the specific
+   problem (explicitly call an unsupported revision a `binding-revision`
+   mismatch), ignore the overlay, and continue with portable guidance.
 
-### Step 1: Detect the test platform and framework
+2. **Match command shape to project system and SDK mode.**
 
-1. Run `dotnet --version` in the project directory to determine the SDK version. This accounts for `global.json` SDK pinning.
-2. Read `global.json` — on .NET SDK 10+, `"test": { "runner": "Microsoft.Testing.Platform" }` is the **authoritative MTP signal**. If present, the project uses MTP and SDK 10+ syntax (no `--` separator).
-3. Read `.csproj`, `Directory.Build.props`, **and** `Directory.Packages.props` for framework packages and MTP properties. **Always check all three files** — MTP properties are frequently set in `Directory.Build.props` rather than individual `.csproj` files.
-4. For full detection logic (SDK 8/9 signals, framework identification), see the `platform-detection` skill.
+   | Mode / platform | Signals | Command shape | Never use |
+   |---|---|---|---|
+   | Classic non-SDK | `ToolsVersion`, explicit `Compile`/`Reference`, `packages.config` | Repo script, or `nuget restore` + `MSBuild.exe` + `vstest.console.exe` (`/TestCaseFilter:`, `/TestAdapterPath:`, `/Logger:trx`); `MSTest.exe` (`/test:`, `/category:`) only if repo-established | `dotnet test` or implicit migration |
+   | VSTest mode (VSTest) | VSTest mode + VSTest-capable SDK-style project with `UseVSTest=true` or no enabled MTP runner/bridge pair | `dotnet test [<path>] [VSTEST_OPTIONS]` (plus `-- <RUNSETTINGS>` only for inline RunSettings, e.g. `dotnet test -- MSTest.MapInconclusiveToFailed=true`) | `--project`, `--` for non-RunSettings options, or MTP flags (even after `--`) |
+   | VSTest mode (bridged MTP) | SDK 8/9, or SDK 10+ with MTP 1.x and VSTest command mode (selected in `global.json` or used by default); enabled MTP runner, `TestingPlatformDotnetTestSupport=true`, `OutputType=Exe`, no `UseVSTest=true` | `dotnet test [<path>] [DOTNET_OPTIONS] -- [MTP_OPTIONS]` | `--project` or MTP flags without `--` |
+   | Native MTP (SDK 10+) | SDK 10+ `global.json` `"test": { "runner": "Microsoft.Testing.Platform" }` (never from `TargetFramework=net10.0` alone) + `Exe` MTP app (no `UseVSTest=true`) | `dotnet test [--project <path>] [DOTNET_OPTIONS] [MTP_OPTIONS]` (or `--solution`/`--test-modules`) | Bare positional path, `--`, or VSTest-only flags |
+   | TUnit without bridge/native | `TUnit` (MTP-only) without `global.json` native MTP or `TestingPlatformDotnetTestSupport=true` (even on `net10.0`) | `dotnet run [--project <path>] -- [MTP_OPTIONS]` (include `--project <path>` whenever a target project path is given or found in the workspace; omit it only when none is given or found and the current directory is a clear default) | `dotnet test` |
 
-**What to look for in each file:**
+   - In **VSTest mode (bridged MTP)**, put `dotnet test`/MSBuild options
+     (`--framework <tfm>`, `--configuration`, `--no-build`, `--verbosity`)
+     **before** `--`, and MTP options (including `--results-directory`)
+     **after** `--`.
+   - On SDK 10+, MTP 2.x rejects the VSTest bridge; report the incompatibility
+     instead of giving a bridged command. In native MTP mode, report incompatible
+     projects or `UseVSTest=true` rather than falling back to VSTest. Runner +
+     bridge without `OutputType=Exe` is incomplete.
+   - For classic `packages.config`, derive `/TestAdapterPath:` from restored
+     packages or `.props`/`.targets` imports and note the Windows Developer
+     Command Prompt requirement when unavailable.
 
-| File | Look for | Indicates |
-|------|----------|-----------|
-| `global.json` | `"test": { "runner": "Microsoft.Testing.Platform" }` | MTP on SDK 10+ |
-| `global.json` | `"sdk": { "version": "..." }` | SDK version (determines `--` separator behavior) |
-| `.csproj` | `<TestingPlatformDotnetTestSupport>true` | MTP on SDK 8/9 |
-| `.csproj` | `MSTest`, `xunit.v3`, `NUnit`, `TUnit` packages | Framework identity |
-| `.csproj` | `Microsoft.NET.Test.Sdk` + test adapter | VSTest (unless overridden by MTP signals above) |
-| `.csproj` | `<TargetFrameworks>` (plural) | Multi-TFM — may need `--framework` |
-| `Directory.Build.props` | `<TestingPlatformDotnetTestSupport>true` | MTP on SDK 8/9 (often set here, not in .csproj) |
-| `Directory.Packages.props` | Centrally managed test package versions | Framework identity for CPM repos |
+3. **Apply framework-specific filters.**
 
-**Quick detection summary:**
+   Read the supplied or runtime-listed `filter-syntax` reference (never invoke
+   as a skill) only when complex filter grammar is still unclear.
 
-| Signal | Means |
-|--------|-------|
-| `global.json` has `"test": { "runner": "Microsoft.Testing.Platform" }` | **MTP on SDK 10+** — pass args directly, no `--` |
-| `<TestingPlatformDotnetTestSupport>true` in csproj or Directory.Build.props | **MTP on SDK 8/9** — pass args after `--` |
-| Neither signal present | **VSTest** |
+   | Platform / framework | Filter syntax |
+   |---|---|
+   | VSTest (MSTest, xUnit, NUnit) | `--filter "<expr>"` (`=`, `!=`, `~`, `!~`, `&`, `\|`). MSTest/NUnit: `TestCategory`, `FullyQualifiedName` (MSTest: `ClassName`); xUnit: trait name (e.g. `Category`), `FullyQualifiedName`. Quote `&`/`\|`. Combine positive + negative selectors for similar class names. |
+   | MTP + MSTest / NUnit | Same `--filter "<expr>"` (`TestCategory=...`), after `--` in bridge mode or direct in native mode. Never `--filter-class` for NUnit. |
+   | MTP + xUnit v3 | `--filter-class`, `--filter-method`, `--filter-trait "Key=Value"`, or one `--filter-query "/<asm>/<ns>/<class>/<method>[Trait=Val]"` for a single combined expression. Never VSTest `--filter`. |
+   | MTP + TUnit | `--treenode-filter "/<Assembly>/<Namespace>/<Class>/<Test>[Prop=Val]"` (`/*/*/*/*[Category!=Slow]` across suite; `/*/*/ClassName/*` for a class). Never VSTest `--filter`. |
 
-### Step 2: Run tests
+   ```shell
+   dotnet test --filter "FullyQualifiedName~OrderServiceTests&TestCategory=Unit"       # VSTest MSTest/NUnit
+   dotnet test -- --filter-trait "Category=Integration"                                # Bridged MTP xUnit v3
+   dotnet test -- --filter-query "/*/*/*Integration*/*[Category=Smoke]"                # Bridged MTP xUnit v3 query
+   dotnet test --project Tests.csproj --filter-class "*ShoppingCartTests*"             # Native MTP xUnit v3
+   dotnet run -- --treenode-filter "/*/*/*/*[Category!=Slow]"                          # TUnit fallback (no bridge/native)
+   dotnet run --project TestProject.csproj -- --treenode-filter "/*/*/SmsNotificationTests/*"
+   ```
 
-#### VSTest (any .NET SDK version)
+4. **Add reporting, diagnostics, dumps, or coverage flags.**
 
-```bash
-dotnet test [<PROJECT> | <SOLUTION> | <DIRECTORY> | <DLL> | <EXE>]
-```
+   | Goal | VSTest | MTP |
+   |---|---|---|
+   | TRX | `--logger trx` (`"trx;LogFileName=<name>.trx"`; `vstest.console.exe`: `/Logger:trx`) | `--report-trx` |
+   | Results dir | `--results-directory <dir>` | `--results-directory <dir>` (after `--` in bridge mode) |
+   | Diagnostics | `--diag <file>` (`--verbosity diagnostic` writes no log) | `--diagnostic --diagnostic-output-directory <dir>` |
+   | Crash dump | `--blame-crash` | `--crashdump` |
+   | Hang dump | `--blame-hang --blame-hang-timeout 5min` | `--hangdump --hangdump-timeout 5min` |
+   | Coverage | `--collect "Code Coverage"` | `--coverage` (for Cobertura add `--coverage-output-format cobertura`). Use `--coverage-output <file>` for a requested filename; sharing one path across projects or target frameworks can overwrite reports. |
 
-Common flags:
+   MTP flags require registered extensions (`TrxReport`, `CrashDump`,
+   `HangDump`, `CodeCoverage`); if unrecognized, inspect package references
+   before suggesting changes.
 
-| Flag | Description |
-|------|-------------|
-| `--framework <TFM>` | Target a specific framework in multi-TFM projects (e.g., `net8.0`) |
-| `--no-build` | Skip build, use previously built output |
-| `--filter <EXPRESSION>` | Run selected tests (see [Step 3](#step-3-run-filtered-tests)) |
-| `--logger trx` | Generate TRX results file |
-| `--collect "Code Coverage"` | Collect code coverage using Microsoft Code Coverage (built-in, always available) |
-| `--blame` | Enable blame mode to detect tests that crash the host |
-| `--blame-crash` | Collect a crash dump when the test host crashes |
-| `--blame-hang-timeout <duration>` | Abort test if it hangs longer than duration (e.g., `5min`) |
-| `-v <level>` | Verbosity: `quiet`, `minimal`, `normal`, `detailed`, `diagnostic` |
+   ```shell
+   # VSTest mode with MTP bridge (Cobertura coverage)
+   dotnet test tests/App.Tests.csproj -- --coverage --coverage-output-format cobertura --results-directory TestResults/coverage
+   ```
 
-#### MTP with .NET SDK 8 or 9
+5. **Report the outcome.**
 
-With `<TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>`, `dotnet test` bridges to MTP but uses VSTest-style argument parsing. MTP-specific arguments must be passed after `--`:
-
-```bash
-dotnet test [<PROJECT> | <SOLUTION> | <DIRECTORY> | <DLL> | <EXE>] -- <MTP_ARGUMENTS>
-```
-
-#### MTP with .NET SDK 10+
-
-With the `global.json` runner set to `Microsoft.Testing.Platform`, `dotnet test` natively understands MTP arguments without `--`:
-
-```bash
-dotnet test
-    [--project <PROJECT_OR_DIRECTORY>]
-    [--solution <SOLUTION_OR_DIRECTORY>]
-    [--test-modules <EXPRESSION>]
-    [<MTP_ARGUMENTS>]
-```
-
-Examples:
-
-```bash
-# Run all tests in a project
-dotnet test --project path/to/MyTests.csproj
-
-# Run all tests in a directory containing a project
-dotnet test --project path/to/
-
-# Run all tests in a solution (sln, slnf, slnx)
-dotnet test --solution path/to/MySolution.sln
-dotnet test --solution path/to/MySolution.slnf
-dotnet test --solution path/to/MySolution.slnx
-
-# Run all tests in a directory containing a solution
-dotnet test --solution path/to/
-
-# Run with MTP flags
-dotnet test --project path/to/MyTests.csproj --report-trx --blame-hang-timeout 5min
-```
-
-> **Note**: The .NET 10+ `dotnet test` syntax does **not** accept a bare positional argument like the VSTest syntax. Use `--project`, `--solution`, or `--test-modules` to specify the target.
-
-#### Common MTP flags
-
-These flags apply to MTP on both SDK versions. On SDK 8/9, pass after `--`; on SDK 10+, pass directly.
-
-> **Important:** `dotnet test`/MSBuild flags such as `--framework`, `--no-build`, `--configuration`, and `--verbosity` are consumed by `dotnet test` itself (they drive restore/build/host selection) and **always go BEFORE `--`**, regardless of platform or SDK. Only MTP test-platform arguments go after `--` on SDK 8/9. For example: `dotnet test --framework net9.0 -- --report-trx` (built-in flag before `--`, MTP extension flag after).
-
-**Built-in flags (always available):**
-
-| Flag | Description |
-|------|-------------|
-| `--results-directory <DIR>` | Directory for test result output |
-| `--diagnostic` | Enable diagnostic logging for the test platform |
-| `--diagnostic-output-directory <DIR>` | Directory for diagnostic log output |
-
-**Extension-dependent flags (require the corresponding extension package to be registered):**
-
-| Flag | Requires | Description |
-|------|----------|-------------|
-| `--filter <EXPRESSION>` | Framework-specific (not all frameworks support this) | Run selected tests (see [Step 3](#step-3-run-filtered-tests)) |
-| `--report-trx` | `Microsoft.Testing.Extensions.TrxReport` | Generate TRX results file |
-| `--report-trx-filename <FILE>` | `Microsoft.Testing.Extensions.TrxReport` | Set TRX output filename |
-| `--blame-hang-timeout <duration>` | `Microsoft.Testing.Extensions.HangDump` | Abort test if it hangs longer than duration (e.g., `5min`) |
-| `--blame-crash` | `Microsoft.Testing.Extensions.CrashDump` | Collect a crash dump when the test host crashes |
-| `--coverage` | `Microsoft.Testing.Extensions.CodeCoverage` | Collect code coverage using Microsoft Code Coverage |
-
-> Some frameworks (e.g., MSTest) bundle common extensions by default. Others may require explicit package references. If a flag is not recognized, check that the corresponding extension package is referenced in the project.
-
-#### Alternative MTP invocations
-
-MTP test projects are standalone executables. Beyond `dotnet test`, they can be run directly:
-
-```bash
-# Build and run
-dotnet run --project <PROJECT_PATH>
-
-# Run a previously built DLL
-dotnet exec <PATH_TO_DLL>
-
-# Run the executable directly (Windows)
-<PATH_TO_EXE>
-```
-
-These alternative invocations accept MTP command line arguments directly (no `--` separator needed).
-
-### Step 3: Run filtered tests
-
-See the `filter-syntax` skill for the complete filter syntax for each platform and framework combination. Key points:
-
-- **VSTest** (MSTest, xUnit v2, NUnit): `dotnet test --filter <EXPRESSION>` with `=`, `!=`, `~`, `!~` operators
-- **MTP -- MSTest and NUnit**: Same `--filter` syntax as VSTest; pass after `--` on SDK 8/9, directly on SDK 10+
-- **MTP -- xUnit v3**: Uses `--filter-class`, `--filter-method`, `--filter-trait` (not VSTest expression syntax). For a **single combined expression** (e.g., a class-name pattern AND a trait), use `--filter-query` with the xUnit v3 query filter language: path segments `/<assembly>/<namespace>/<class>/<method>` with `*` wildcards and a `[Trait=Value]` qualifier — for example `dotnet test -- --filter-query "/*/*/*IntegrationTests*/*[Category=Smoke]"`. See the `filter-syntax` skill for the full query language.
-- **MTP -- TUnit**: Uses `--treenode-filter` with path-based syntax
-
-#### When the user names a test category, trait, or group
-
-When the prompt names a subset of tests by category (e.g., "integration tests", "unit tests", "smoke tests", "fast tests"), **do not run all tests** — translate the user's vocabulary into the platform-appropriate filter:
-
-1. **Inspect the test source files** for filter-attribute annotations that match the named group:
-
-   | Framework | Attribute | Filter property |
-   |-----------|-----------|-----------------|
-   | MSTest | `[TestCategory("Integration")]` | `TestCategory` |
-   | NUnit | `[Category("Integration")]` | `TestCategory` (mapped) |
-   | xUnit v2 | `[Trait("Category", "Integration")]` | `Category` |
-   | xUnit v3 | `[Trait("Category", "Integration")]` | `Category` (use `--filter-trait`) |
-   | TUnit | `[Category("Integration")]` | `Category` |
-
-2. **Build the filter expression** and combine it with the platform-correct invocation. For "run the integration tests" against an MSTest project:
-
-   | Platform | SDK | Command |
-   |----------|-----|---------|
-   | VSTest (MSTest) | any | `dotnet test --filter "TestCategory=Integration"` |
-   | MTP (MSTest) | 8 or 9 | `dotnet test -- --filter "TestCategory=Integration"` |
-   | MTP (MSTest) | 10+ | `dotnet test --filter "TestCategory=Integration"` |
-   | MTP (xUnit v3) | 8 or 9 | `dotnet test -- --filter-trait "Category=Integration"` |
-   | MTP (xUnit v3) | 10+ | `dotnet test --filter-trait "Category=Integration"` |
-   | MTP (TUnit) | 8 or 9 | `dotnet test -- --treenode-filter "/*/*/*/*[Category=Integration]"` |
-
-3. If you cannot find a matching attribute, ask the user to confirm the category name or fall back to a name-pattern filter (e.g., `--filter "FullyQualifiedName~Integration"`).
-
-## Validation
-
-- [ ] Test platform (VSTest or MTP) was correctly identified
-- [ ] Test framework (MSTest, xUnit, NUnit, TUnit) was correctly identified
-- [ ] Correct `dotnet test` invocation was used for the detected platform and SDK version
-- [ ] When the user named a test category/trait/group, the appropriate filter was applied (not "run all tests")
-- [ ] Filter expressions used the syntax appropriate for the platform and framework
-- [ ] Test results were clearly reported to the user
-
-## Common Pitfalls
-
-| Pitfall | Solution |
-|---------|----------|
-| Missing `Microsoft.NET.Test.Sdk` in a VSTest project | Tests won't be discovered. Add `<PackageReference Include="Microsoft.NET.Test.Sdk" />` |
-| Using VSTest `--filter` syntax with xUnit v3 on MTP | xUnit v3 on MTP uses `--filter-class`, `--filter-method`, etc. -- not the VSTest expression syntax |
-| Passing MTP args without `--` on .NET SDK 8/9 | Before .NET 10, MTP args must go after `--`: `dotnet test -- --report-trx` |
-| Using `-- --arg` separator on .NET SDK 10+ | SDK 10+ passes MTP args directly — do NOT use `--` separator |
-| Using `--logger trx` for MTP or `--report-trx` for VSTest | Each platform has its own TRX flag — check the Critical Rules table |
-| Only checking `.csproj` for MTP signals | Always check `Directory.Build.props` and `Directory.Packages.props` too — MTP properties are frequently set there |
-| Using bare positional path argument on SDK 10+ | SDK 10+ requires named flags: `--project <path>` or `--solution <path>` |
-
-## Troubleshooting
-
-Common error messages and how to resolve them:
-
-| Error | Cause | Fix |
-|-------|-------|-----|
-| `No test is available` or `No test matches the given testcase filter` | Wrong filter syntax for the platform/framework, or tests not discovered | Verify filter syntax matches the platform (see `filter-syntax` skill). For discovery issues, check that the test SDK and adapter packages are installed |
-| `The --report-trx option is unrecognized` | MTP extension package not referenced, or using MTP flag on a VSTest project | Add `<PackageReference Include="Microsoft.Testing.Extensions.TrxReport" />` for MTP, or use `--logger trx` for VSTest |
-| `The --blame-hang-timeout option is unrecognized` | Missing HangDump extension on MTP | Add `<PackageReference Include="Microsoft.Testing.Extensions.HangDump" />` |
-| `error NETSDK1045: The current .NET SDK does not support targeting .NET X.0` | SDK version in `global.json` doesn't match the project's target framework | Update `global.json` SDK version or install the required SDK |
-| `The test runner process exited with non-zero exit code` | MTP test host crashed or test failure | Run with `--blame-crash` (MTP) or `--blame` (VSTest) to collect a crash dump for diagnosis |
-| `No test source files were found` / `No test project found` | `dotnet test` can't find a test project in the given path | Specify the path explicitly: `dotnet test <path/to/project.csproj>` (VSTest) or `dotnet test --project <path>` (SDK 10+) |
-| Tests discovered but 0 executed | Filter expression matches no tests | Double-check filter property names and values. Common typo: `TestCategory` (MSTest) vs `Category` (NUnit) vs trait syntax (xUnit) |
-| Using `--` for MTP args on .NET SDK 10+ | On .NET 10+, MTP args are passed directly: `dotnet test --project . --blame-hang-timeout 5min` — do NOT use `-- --blame-hang-timeout` |
-| Multi-TFM project runs tests for all frameworks | Use `--framework <TFM>` to target a specific framework |
-| `global.json` runner setting ignored | Requires .NET 10+ SDK. On older SDKs, use `<TestingPlatformDotnetTestSupport>` MSBuild property instead |
-| TUnit `--treenode-filter` not recognized | TUnit is MTP-only. On .NET SDK 10+ use `dotnet test`; on older SDKs use `dotnet run` since VSTest-mode `dotnet test` does not support TUnit |
+   - **Advisory**: lead with the command in a fenced code block using established
+     paths, then one short syntax note naming `VSTest mode` or `native MTP mode`
+     when mode determines syntax. State the assumption when using a clear default
+     for a missing path or SDK/mode; ask without running if none exists.
+   - **Execution**: stop and report any missing path, SDK, or toolchain
+     prerequisite rather than running a speculative command. Otherwise report
+     the exact command run, observed counts with colons
+     (`Passed: N, Failed: N, Skipped: N`) when available (never invent counts),
+     and the first actionable failure.

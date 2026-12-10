@@ -1,293 +1,124 @@
 {
-  "version": 1,
   "skills": {
     "angular-developer": {
-      "source": "angular/skills",
-      "sourceType": "github",
+      "commit": "cae1c61ac4b40ff239c0fbda072fb5af00c5ce0f",
+      "computedHash": "66c997bf604f471bc99a1c2fdf47b4ec180d612114d9c33bb63eedfbb772327c",
       "skillPath": "angular-developer/SKILL.md",
-      "computedHash": "ded1e95fb8d75d60901201665c6ab7e348eec3b79a6c53824c4a30a487d99f58"
+      "source": "angular/skills",
+      "sourceType": "github"
     },
     "angular-new-app": {
-      "source": "angular/skills",
-      "sourceType": "github",
+      "commit": "cae1c61ac4b40ff239c0fbda072fb5af00c5ce0f",
+      "computedHash": "0be79572cc707eaf995feb4f3d767594765656edc5deda33b9afa5c7bb177d00",
       "skillPath": "angular-new-app/SKILL.md",
-      "computedHash": "49bd84ab08bd3498c52f476bed48fbb942dc6dbc0925607e84549adbed34bccf"
-    },
-    "ask-matt": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/ask-matt/SKILL.md",
-      "computedHash": "b2e8ef5ffc2f142022c1e1e1bba68073f0821356a8e1cf1b23670f61d13fe50b"
-    },
-    "aspire": {
-      "source": "microsoft/aspire-skills",
-      "sourceType": "github",
-      "skillPath": "skills/aspire/SKILL.md",
-      "computedHash": "4dbe3320602a522ab7b34547091b8fbaaa07b0b7bff4c293400e7918463c3686"
-    },
-    "aspire-deployment": {
-      "source": "microsoft/aspire-skills",
-      "sourceType": "github",
-      "skillPath": "skills/aspire-deployment/SKILL.md",
-      "computedHash": "e92cc2f0a4e186c6e8e4a04c1159eb5756dc325bf0fcd7ab3f5d55d65676c9cb"
-    },
-    "aspire-init": {
-      "source": "microsoft/aspire-skills",
-      "sourceType": "github",
-      "skillPath": "skills/aspire-init/SKILL.md",
-      "computedHash": "52e351ad57570dbedc4b53c115b3fc3ec265fc3f97c1b81d99b3af5819eab082"
-    },
-    "aspire-monitoring": {
-      "source": "microsoft/aspire-skills",
-      "sourceType": "github",
-      "skillPath": "skills/aspire-monitoring/SKILL.md",
-      "computedHash": "1e4826d4647df16c0a147dc93f8250e8c44d756bf36ac5c1f8bf1283d99625ae"
-    },
-    "aspire-orchestration": {
-      "source": "microsoft/aspire-skills",
-      "sourceType": "github",
-      "skillPath": "skills/aspire-orchestration/SKILL.md",
-      "computedHash": "a32ed6e897412fce309998a5c45f735210c6dda117fe22d3e3bb1025e4068ea6"
-    },
-    "aspireify": {
-      "source": "microsoft/aspire-skills",
-      "sourceType": "github",
-      "skillPath": "skills/aspireify/SKILL.md",
-      "computedHash": "c790ad33383014ee243e4ee375253891d3ae2bfa6ff2c2b5247a5bd74ce3f3d7"
+      "source": "angular/skills",
+      "sourceType": "github"
     },
     "az-cost-optimize": {
-      "source": "github/awesome-copilot",
-      "sourceType": "github",
+      "commit": "fd7ed59cc7f06e827716d93460fd830fab64a4ac",
+      "computedHash": "c7064766a817a48142a242115726b3044b288c5f8801004b9dfc631271db1b83",
       "skillPath": "skills/az-cost-optimize/SKILL.md",
-      "computedHash": "4bad09d0db105898326d119abc6eeffdbcdb1f8026d6e793ced7ef9e9f50dad7"
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
     },
     "azure-pricing": {
-      "source": "github/awesome-copilot",
-      "sourceType": "github",
+      "commit": "fd7ed59cc7f06e827716d93460fd830fab64a4ac",
+      "computedHash": "e0b62c5c866ebdfe05b50efb0e9068913d25ff34040fa5e111324ad0c5f90543",
       "skillPath": "skills/azure-pricing/SKILL.md",
-      "computedHash": "016ade0ccf0b90e239ba770223cbc788fce83345dd71fa39c5464016447d6a5b"
-    },
-    "code-review": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/code-review/SKILL.md",
-      "computedHash": "56a409d679605958439d1e9ca6c11c29835a4be95584825967ea4a491803ebd2"
-    },
-    "codebase-design": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/codebase-design/SKILL.md",
-      "computedHash": "6d9d51d8caa01633fd00cf87089c5618c982321f942ac69f62565dc001c6b22f"
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
     },
     "commit-message-storyteller": {
-      "source": "github/awesome-copilot",
-      "sourceType": "github",
+      "commit": "fd7ed59cc7f06e827716d93460fd830fab64a4ac",
+      "computedHash": "1317f7dca20c853cab58f9f5f46cff316487035c45c994fa5dd24843043c8c8d",
       "skillPath": "skills/commit-message-storyteller/SKILL.md",
-      "computedHash": "ca0d63ccdfeb488294209fd40b8ce122e809931a6d5c22a105627624e4e2dece"
-    },
-    "configuring-opentelemetry-dotnet": {
-      "source": "dotnet/skills",
-      "sourceType": "github",
-      "skillPath": "plugins/dotnet-aspnetcore/skills/configuring-opentelemetry-dotnet/SKILL.md",
-      "computedHash": "736b7476710267bd46154714f38e16f5bac5498ce6a9aa980eb1d0a214960890"
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
     },
     "csharp-async": {
-      "source": "github/awesome-copilot",
-      "sourceType": "github",
+      "commit": "fd7ed59cc7f06e827716d93460fd830fab64a4ac",
+      "computedHash": "5fd249fbacf89f08f93a2b8ede8cb030a7d7671577d829277a0042d5c89752c7",
       "skillPath": "skills/csharp-async/SKILL.md",
-      "computedHash": "e889958419757528e43fb674607d13fffe331a6673cfcef2b0ab8ff9fb569bb8"
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
     },
     "csharp-docs": {
-      "source": "github/awesome-copilot",
-      "sourceType": "github",
+      "commit": "fd7ed59cc7f06e827716d93460fd830fab64a4ac",
+      "computedHash": "1ee3057e274d274947dbaebc25c48d692ba05c7318cbbb02eb7e03bea07179c4",
       "skillPath": "skills/csharp-docs/SKILL.md",
-      "computedHash": "93da3063bb770f13feec581efa3ff232c69a5a94b75cddfc4ad6e82909835cfe"
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
     },
     "csharp-tunit": {
-      "source": "github/awesome-copilot",
-      "sourceType": "github",
+      "commit": "fd7ed59cc7f06e827716d93460fd830fab64a4ac",
+      "computedHash": "aacb25e749f97ae8e56455b266022ca22af1ca96953c733b91c6e8b0517619f3",
       "skillPath": "skills/csharp-tunit/SKILL.md",
-      "computedHash": "634bf822bdbd01c5d5a8c7c9f473f3818dfca8acca309a0af97cd90a7e39b738"
-    },
-    "diagnosing-bugs": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/diagnosing-bugs/SKILL.md",
-      "computedHash": "fd6c99466b7ba43be624e6e66ed6d7af2796ded7218f24c83820823977819e22"
-    },
-    "domain-modeling": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/domain-modeling/SKILL.md",
-      "computedHash": "363cb0f53b0b431e7c00086ad1f823500b7e1b70b5616ee969c979f0934e9e6e"
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
     },
     "dotnet-webapi": {
-      "source": "dotnet/skills",
-      "sourceType": "github",
+      "commit": "261daba987f364e334497c4fe511e3a5a3c9f000",
+      "computedHash": "2aedc615b14b3027800a556a4bf0c28f28f21b09ffc7a546c3865f08a26b79b0",
       "skillPath": "plugins/dotnet-aspnetcore/skills/dotnet-webapi/SKILL.md",
-      "computedHash": "9f9ca386ddefb34ebeaf269c6a7dac0bd0a8e9ea901ad5c489cd4d5e7c61fb22"
+      "source": "dotnet/skills",
+      "sourceType": "github"
     },
     "gh-stack": {
-      "source": "github/gh-stack",
-      "sourceType": "github",
+      "commit": "80b6d6e910cc1b7eaa26b961d7721ade21084fed",
+      "computedHash": "4ff26e30a0103af77552e5eebbabfbf80734fd23b1485f0c513a0b35a3126613",
       "skillPath": "skills/gh-stack/SKILL.md",
-      "computedHash": "213d3fe0b3dc87b453912b5a5947fd189a884e4a82ce41fe8ce6c16fb93cd8b3"
-    },
-    "grill-me": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/productivity/grill-me/SKILL.md",
-      "computedHash": "f361db4e15e6bfd562a9282b1dccda513910a50061f9e838ce017be9c69dde3f"
-    },
-    "grill-with-docs": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/grill-with-docs/SKILL.md",
-      "computedHash": "9c460cbd94fd3c63cdef967dbdb6e66ca687103cdc380cd37834e4d10b738f78"
-    },
-    "grilling": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/productivity/grilling/SKILL.md",
-      "computedHash": "4ebdd12fe61ff3abf20cff6683740e2b9b3739454be0a3f4a928a1c4d07d6b34"
-    },
-    "handoff": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/productivity/handoff/SKILL.md",
-      "computedHash": "ad03e8d4ea3cbbff66420eb7ba3cc375b5cbe1821a2449b53e863256cf5b5cde"
-    },
-    "implement": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/implement/SKILL.md",
-      "computedHash": "2139cfedf24791adbc839aaab6019cff158af1e28bfead020ec6e0ce01b3e74d"
-    },
-    "improve-codebase-architecture": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
-      "computedHash": "66e8a50c83c3c724fcfe0769701b665c56cec220cc4f49cc1aee8bdfc07de94a"
-    },
-    "minimal-api-file-upload": {
-      "source": "dotnet/skills",
-      "sourceType": "github",
-      "skillPath": "plugins/dotnet-aspnetcore/skills/minimal-api-file-upload/SKILL.md",
-      "computedHash": "6337dc97546815a5f19a73fcf80b0a20164e961768540a12403664b8e1625849"
+      "source": "github/gh-stack",
+      "sourceType": "github"
     },
     "optimizing-ef-core-queries": {
-      "source": "dotnet/skills",
-      "sourceType": "github",
+      "commit": "261daba987f364e334497c4fe511e3a5a3c9f000",
+      "computedHash": "14bd45305955f1592917ad2ef1e3791c65bf50dd5c654b03cb6342cd6ddfbaba",
       "skillPath": "plugins/dotnet-data/skills/optimizing-ef-core-queries/SKILL.md",
-      "computedHash": "98eb6bb1ab357806cf068908b5b00c3992b898b9428b587a7f357adb3387c8aa"
+      "source": "dotnet/skills",
+      "sourceType": "github"
     },
     "playwright-cli": {
-      "source": "microsoft/playwright-cli",
-      "sourceType": "github",
+      "commit": "783ef86e2b59985e5af2d0056c64801266c8e0a9",
+      "computedHash": "2d650bd01f7cb9d936bc66904e20c0198f493087907ff449300b75f0d043e236",
       "skillPath": "skills/playwright-cli/SKILL.md",
-      "computedHash": "f602822b51bcb6d033749c60731b8f1e80f308222fcb2e4af551905a817c6e08"
+      "source": "microsoft/playwright-cli",
+      "sourceType": "github"
     },
     "pnpm": {
-      "source": "antfu/skills",
-      "sourceType": "github",
+      "commit": "4d26183aa3b91563455ad335ddaecd110711b59c",
+      "computedHash": "fb4c2b0f98b1e651fb217f2070e3782f2fa58fd7d9fb2745e9fefaf945b8c60e",
       "skillPath": "skills/pnpm/SKILL.md",
-      "computedHash": "2ec08c851c6f901d4ed72c21b826416ed074a487db65662b36249418afd728bf"
-    },
-    "prototype": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/prototype/SKILL.md",
-      "computedHash": "73862de6cd32acf30799bfb2220357b96c1a58ab0e3d01126b769fd659d6555a"
-    },
-    "research": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/research/SKILL.md",
-      "computedHash": "bd3e2c6826671d82c86ed0da3dac3370ebcf63b0fe847f91bb444e1fb7dac21b"
-    },
-    "resolving-merge-conflicts": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/resolving-merge-conflicts/SKILL.md",
-      "computedHash": "28aad6f8b1b7025abc8892fa8890f68fe1533499b28a565f416b159131d22fad"
+      "source": "antfu/skills",
+      "sourceType": "github"
     },
     "run-tests": {
-      "source": "dotnet/skills",
-      "sourceType": "github",
+      "commit": "261daba987f364e334497c4fe511e3a5a3c9f000",
+      "computedHash": "ab01fa6046a0775be218f04fa73ccb5309bc437020ecda52941df41f50c04c83",
       "skillPath": "plugins/dotnet-test/skills/run-tests/SKILL.md",
-      "computedHash": "075d5b12b7c83a80ef676d1850f71be544823881192ce18f5c24ee17368b7248"
-    },
-    "setup-matt-pocock-skills": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
-      "computedHash": "f9c2b933dda18eea572e96f6ebbcd5b30e0d1bfdc074af53cc99728dc5f0bdac"
+      "source": "dotnet/skills",
+      "sourceType": "github"
     },
     "spartan": {
-      "source": "spartan-ng/spartan",
-      "sourceType": "github",
+      "commit": "bbdfe3c28a5cf187c135bd41b27354355f739848",
+      "computedHash": "9f2ff4478e54ddd6646a2d7900d3a1435b662584e53b5a9ff5128281d47dc932",
       "skillPath": "skills/spartan/SKILL.md",
-      "computedHash": "126d1eba31bef1c33c37ce3675bc20d0e74a5c2f42625d7837d5c8fae25234e5"
-    },
-    "tdd": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/tdd/SKILL.md",
-      "computedHash": "614ac2e45fb0ec02f6ce422d26bd9aa4e33aa4867323f5a3a5c0c20b96f78ff4"
-    },
-    "to-questionnaire": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/productivity/to-questionnaire/SKILL.md",
-      "computedHash": "d8938509f3400d9977343e11e876fc6e1982b0b9c133a2f2e9d3d730a67a103e"
-    },
-    "to-spec": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/to-spec/SKILL.md",
-      "computedHash": "7e07d4cfabd1a4f61627ebe2705601784fae7b9aca7e13af3e201ace75738200"
-    },
-    "to-tickets": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/to-tickets/SKILL.md",
-      "computedHash": "0349eee265e7005e667b4543de849672106c46d545e998f37d3319300bb07751"
-    },
-    "triage": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/triage/SKILL.md",
-      "computedHash": "1bc5349f0b61e19a6df61496b5a03d88cd69595dd303353f87945997a9e4a884"
+      "source": "spartan-ng/spartan",
+      "sourceType": "github"
     },
     "vite": {
-      "source": "antfu/skills",
-      "sourceType": "github",
+      "commit": "4d26183aa3b91563455ad335ddaecd110711b59c",
+      "computedHash": "db9eea82d8bf6ce0f60a4a1d94a626c718df7d97160b5f1d5b150647e0c401b3",
       "skillPath": "skills/vite/SKILL.md",
-      "computedHash": "867ff66238f3152e9c494339ad08dc432dd0df5bcf5cc7a00b61a72b580eb908"
+      "source": "antfu/skills",
+      "sourceType": "github"
     },
     "vitest": {
-      "source": "antfu/skills",
-      "sourceType": "github",
+      "commit": "4d26183aa3b91563455ad335ddaecd110711b59c",
+      "computedHash": "bd95e41d66d76da9008893c9bc48c30f0a68f352cd2b00017767f5e4c129501d",
       "skillPath": "skills/vitest/SKILL.md",
-      "computedHash": "943d436114c677802426741980146c07560bf375297666b03062444f4b98a785"
-    },
-    "wait-what": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/productivity/wait-what/SKILL.md",
-      "computedHash": "9638acdcd76457ca70a007b5a02c4bf44893fb3064692a9158d907e82f200eec"
-    },
-    "wayfinder": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/wayfinder/SKILL.md",
-      "computedHash": "f343ecf46157cb645a5494644418308ad95391e9fc696faa47ae5a412bf5f6e4"
-    },
-    "wizard": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/wizard/SKILL.md",
-      "computedHash": "3cfe7e22cba6a19a8b73e3bc231970202b26db82e1ac44aa16ad592e8a1897b3"
+      "source": "antfu/skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
