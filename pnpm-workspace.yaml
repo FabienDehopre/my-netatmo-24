@@ -27,7 +27,7 @@ catalog:
   '@stoplight/spectral-cli': 6.17.1
   '@types/node': 26.6.12
   dotenv: 18.0.10
-  jsdom: 31.2.0
+  jsdom: 31.3.0
   postcss: 8.5.35
   rxjs: 7.8.2
   temporal-polyfill: 1.0.9
