@@ -4,6 +4,7 @@
     "config:best-practices",
     "group:allNonMajor",
     "helpers:disableTypesNodeMajor",
+    "schedule:weekly",
     "schedule:automergeDaily",
     ":automergeStableNonMajor",
     ":semanticCommitType(build)",
@@ -11,7 +12,8 @@
     ":dependencyDashboard"
   ],
   "timezone": "Europe/Brussels",
-  "prConcurrentLimit": 1,
+  "prConcurrentLimit": 0,
+  "prHourlyLimit": 0,
   "automergeType": "pr",
   "automergeStrategy": "squash",
   "major": {
